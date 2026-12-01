@@ -1,4 +1,4 @@
-// ------ Burgermenu - Faith ------
+// ----- Burgermenu - Faith ------
 const btn = document.querySelector(".toggle-btn");
 const menu = document.querySelector(".nav-pages");
 
