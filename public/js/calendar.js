@@ -1,7 +1,6 @@
 /* --------- VARIABLER --------- */
 
 // Knapper og elementer fra HTML
-const logoutButton = document.getElementById("logoutButton");
 const måned = document.getElementById("måned");
 const forrigeMåned = document.getElementById("forrigeMåned");
 const næsteMåned = document.getElementById("næsteMåned");
@@ -30,13 +29,6 @@ const måneder = [
 // Kalenderen starter i september 2026
 let valgtMåned = 8;
 let valgtÅr = 2026;
-
-/* --------- LOG UD --------- */
-
-logoutButton.addEventListener("click", function () {
-  localStorage.removeItem("loggedIn");
-  window.location.href = "index.html";
-});
 
 /* --------- SKIFT MÅNED --------- */
 

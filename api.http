@@ -28,6 +28,12 @@ Content-Type: application/json
 ### Uden body — skal give 400
 POST http://localhost:3000/api/medicin
 
+### Opret medicin uden login - skal give 401 (På live URL)
+POST https://dsa-projekt.vercel.app/api/medicin
+Content-Type: application/json
+
+{"navn":"Isotretinoin","dosis":"20 mg","tidspunkt":"17:00","interval_dage":1}
+
 # --- REGISTRERING --- #
 
 ### Hele listen (registrering)
