@@ -1,4 +1,4 @@
-/* ----- Generel styling - Faith  -----   */
+/* ----- Generel styling (Faith)  -----   */
 :root {
   --white: #ffffff;
   --light-blue: #d4ecfb;
@@ -29,14 +29,13 @@ main {
 h1 {
   font-size: 2rem;
   font-weight: 700;
-  margin-bottom: 30px;
 }
 
 h2 {
   font-weight: 600;
 }
 
-/* ----- Navigationsmenu - Faith -----   */
+/* ----- Navigationsmenu (Faith) -----   */
 nav {
   display: flex;
   justify-content: space-between;
@@ -76,12 +75,32 @@ nav .logo img {
   font-size: 16px;
 }
 
-.nav-pages a:hover,
-.nav-pages a.active {
+.nav-pages a:hover {
   background-color: var(--blue);
 }
 
-/* ------- Burgermenu - Faith ------- */
+.nav-pages a.active {
+  background-color: var(--text-blue);
+}
+
+/* ----- Log ud knap (Safiya)----- */
+#logoutButton {
+  background-color: #d3d3d3;
+  color: #333;
+  width: 80px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+/* ----- Brugernavn visning i topbar (Safiya) ----- */
+#brugernavn-visning {
+  color: white;
+  font-style: italic;
+}
+
+/* ------- Burgermenu (Faith) ------- */
 .toggle-btn {
   display: block;
   width: auto;
@@ -784,20 +803,4 @@ body:has(.forside) {
   flex: 1;
   height: 2px;
   background-color: var(--light-blue);
-}
-
-/* ----- Log ud knap ----- */
-#logoutButton {
-  background-color: #d3d3d3;
-  color: #333;
-  width: 80px;
-  height: 40px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
-/* ----- Brugernavn visning i topbar (Safiya) ----- */
-#brugernavn-visning {
-  color: white;
 }

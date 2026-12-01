@@ -3,6 +3,7 @@ const medicinForm = document.getElementById("opret-medicin");
 const tabel = document.getElementById("medicin-liste");
 const medicinFejl = document.getElementById("fejl");
 const ok = document.getElementById("ok");
+const gemKnap = document.querySelector(".medicin-button");
 const intervalTekst = {
   1: "Hver dag",
   2: "Hver anden dag",
@@ -25,6 +26,7 @@ medicinForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   medicinFejl.hidden = true;
   ok.hidden = true;
+  gemKnap.disabled = true; // Disable knap, så man ikke kan trykke "Gem" igen, indtil svaret er modtaget
   try {
     const res = await fetch("/api/medicin", {
       method: "POST",
@@ -45,6 +47,8 @@ medicinForm.addEventListener("submit", async (event) => {
     hentMedicin();
   } catch (err) {
     medicinFejl.hidden = false;
+  } finally {
+    gemKnap.disabled = false; // Kører altid til sidst, så knappen virker igen efter svaret
   }
 });
 
