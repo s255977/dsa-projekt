@@ -72,15 +72,17 @@ nav .logo img {
   text-decoration: none;
   padding: 12px 20px;
   border-radius: 6px;
+  border: 1px solid transparent;
   font-size: 16px;
 }
 
-.nav-pages a:hover {
+.nav-pages a:hover,
+.nav-pages a.active {
   background-color: var(--blue);
 }
 
 .nav-pages a.active {
-  background-color: var(--text-blue);
+  border-color: #ffffff;
 }
 
 /* ----- Log ud knap (Safiya)----- */

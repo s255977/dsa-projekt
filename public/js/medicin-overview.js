@@ -1,4 +1,4 @@
-// ------ Database - Opret medicin ------
+// Referencer til HTML-elementer i DOM'en
 const medicinForm = document.getElementById("opret-medicin");
 const tabel = document.getElementById("medicin-liste");
 const medicinFejl = document.getElementById("fejl");
@@ -10,8 +10,10 @@ const intervalTekst = {
   7: "Én gang om ugen",
 };
 
+// Hent medicin og vis i tabel
 async function hentMedicin() {
   const res = await fetch("/api/medicin");
+  if (!res.ok) return; // Stop, hvis serveren svarer med fejl
   const medicin = await res.json();
   tabel.innerHTML = "";
   for (const m of medicin) {
@@ -22,6 +24,7 @@ async function hentMedicin() {
   }
 }
 
+// Database - opret medicin ved submit af formular
 medicinForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   medicinFejl.hidden = true;
