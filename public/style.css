@@ -610,12 +610,12 @@ th {
   background-color: white;
 }
 
-.paamindelser .timeline li.taken {
+.paamindelser .timeline li.done {
   background-color: var(--green-bg);
   border-color: var(--green);
 }
 
-.paamindelser .timeline li.not-taken {
+.paamindelser .timeline li.skipped {
   background-color: var(--red-bg);
   border-color: var(--red);
 }
