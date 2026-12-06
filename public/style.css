@@ -131,7 +131,7 @@ nav .logo img {
   padding: 40px;
   box-sizing: border-box;
 
-  z-index: 1000; /* Sørger for, at menuen ligger oven på indholdet - Samira */
+  z-index: 1000; 
 }
 
 .nav-pages.shown a {
@@ -472,11 +472,25 @@ th {
 }
 
 /* ---------- Tidslinjen ---------- */
-.paamindelser .timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 36px;
-  position: relative;
+
+
+.paamindelser .timeline li {
+  border: 1px solid #c9d9e8;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background-color: white;
+}
+
+.paamindelser .reminder-content p,
+.paamindelser .reminder-content h3 {
+  margin: 3px 0;
+}
+
+.paamindelser .status-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 
