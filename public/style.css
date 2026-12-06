@@ -479,16 +479,6 @@ th {
   position: relative;
 }
 
-/* Den lodrette linje */
-.paamindelser .timeline::before {
-  content: "";
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: var(--line);
-}
 
 .paamindelser .reminder {
   position: relative;
