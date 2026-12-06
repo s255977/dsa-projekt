@@ -472,27 +472,12 @@ th {
 }
 
 /* ---------- Tidslinjen ---------- */
-
-
-.paamindelser .timeline li {
-  border: 1px solid #c9d9e8;
-  border-radius: 12px;
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  background-color: white;
+.paamindelser .timeline {
+  list-style: none;
+  position: relative;
+  padding-left: 36px;
+  margin: 0;
 }
-
-.paamindelser .reminder-content p,
-.paamindelser .reminder-content h3 {
-  margin: 3px 0;
-}
-
-.paamindelser .status-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 
 .paamindelser .reminder {
   position: relative;
@@ -633,6 +618,12 @@ th {
   background-color: var(--red-bg);
   border-color: var(--red);
 }
+
+
+
+
+
+
 
 
 /* ----- Login side (Safiya) ----- */
