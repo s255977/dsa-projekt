@@ -1,69 +1,110 @@
 const timeline = document.querySelector(".paamindelser .timeline");
 const progressEl = document.getElementById("progress");
 
+// ------ GET: hent medicin for den indloggede patient ------
 async function hentMedicin() {
-  const [medicin, registreringer] = await Promise.all([
-    fetch("/api/medicin").then((r) => r.json()),
-    fetch("/api/registrering").then((r) => r.json()),
-  ]);
+  const res = await fetch("/api/medicin");
+  return await res.json();
+}
 
-  const status = new Map(registreringer.map((r) => [r.medicin_id, r.taget]));
-  const antalTaget = medicin.filter((m) => status.get(m.id) === true).length;
-  const naeste = medicin.find((m) => !status.has(m.id));
+// ------ GET: hent registreringer (taget / ikke taget) ------
+async function hentRegistreringer() {
+  const res = await fetch("/api/registrering");
+  return await res.json();
+}
+
+// ------ Vis påmindelserne på siden ------
+async function visPaamindelser() {
+  const medicin = await hentMedicin();
+  const registreringer = await hentRegistreringer();
 
   timeline.innerHTML = "";
+
+  let antalTaget = 0;
+  let naesteFundet = false;
+
   for (const m of medicin) {
-    const registreret = status.has(m.id);
-    const taget = status.get(m.id);
+    // Find registreringen for denne medicin i arrayet (undefined hvis ingen)
+    const registrering = registreringer.find((r) => r.medicin_id === m.id);
 
     const li = document.createElement("li");
     li.className = "reminder";
-    if (registreret) li.classList.add(taget ? "done" : "skipped");
-    if (m === naeste) li.classList.add("current");
 
-    li.innerHTML = `
-      <span class="dot"></span>
-      <div class="reminder-content">
+    if (registrering) {
+      li.classList.add(registrering.taget ? "done" : "skipped");
+      if (registrering.taget) antalTaget++;
+    } else if (!naesteFundet) {
+      // Første medicin uden registrering er "næste dosis"
+      li.classList.add("current");
+      naesteFundet = true;
+    }
+
+    if (registrering) {
+      // Allerede registreret: vis status
+      li.innerHTML = `
+        <span class="dot"></span>
         <p class="tidspunkt">${String(m.tidspunkt).slice(0, 5)}</p>
         <h3>${m.navn}</h3>
         <p>${m.dosis}</p>
-        ${
-          registreret
-            ? `${taget ? `<span class="checkmark">✓</span>` : ""}
-               <p class="status">${taget ? "Taget" : "Ikke taget"}</p>`
-            : `<div class="actions">
-                 <button class="taken-button" data-id="${m.id}" data-taget="true">Taget</button>
-                 <button class="not-taken-button" data-id="${m.id}" data-taget="false">Ikke taget</button>
-               </div>`
-        }
-      </div>
-    `;
+        ${registrering.taget ? '<span class="checkmark">✓</span>' : ""}
+        <p class="status">${registrering.taget ? "Taget" : "Ikke taget"}</p>
+      `;
+    } else {
+      // Ikke registreret endnu: vis knapper
+      li.innerHTML = `
+        <span class="dot"></span>
+        <p class="tidspunkt">${String(m.tidspunkt).slice(0, 5)}</p>
+        <h3>${m.navn}</h3>
+        <p>${m.dosis}</p>
+        <div class="actions">
+          <button class="taken-button">Taget</button>
+          <button class="not-taken-button">Ikke taget</button>
+        </div>
+      `;
+
+      li.querySelector(".taken-button").addEventListener("click", () =>
+        gemRegistrering(m.id, true),
+      );
+      li.querySelector(".not-taken-button").addEventListener("click", () =>
+        gemRegistrering(m.id, false),
+      );
+    }
+
     timeline.appendChild(li);
   }
 
-  progressEl.textContent = naeste
-    ? `${antalTaget} af ${medicin.length} taget`
-    : `Alle doser er håndteret (${antalTaget} af ${medicin.length} taget)`;
+  // Opdater teksten over listen
+  if (naesteFundet) {
+    progressEl.textContent = `${antalTaget} af ${medicin.length} taget`;
+  } else {
+    progressEl.textContent = `Alle doser er håndteret (${antalTaget} af ${medicin.length} taget)`;
+  }
 }
 
-timeline.addEventListener("click", async (event) => {
-  const knap = event.target.closest("button[data-id]");
-  if (!knap) return;
-
+// ------ POST: gem en registrering ------
+async function gemRegistrering(medicinId, taget) {
   try {
     const res = await fetch("/api/registrering", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        medicin_id: Number(knap.dataset.id),
-        taget: knap.dataset.taget === "true",
+        medicin_id: medicinId,
+        taget: taget,
       }),
     });
-    if (!res.ok) throw new Error();
-    hentMedicin();
-  } catch (err) {
-    alert("Registreringen kunne ikke gemmes");
-  }
-});
 
-hentMedicin();
+    // !res.ok fanger 400 og 500
+    if (!res.ok) {
+      alert("Registreringen kunne ikke gemmes");
+      return;
+    }
+
+    // 201: hent igen, så ændringen vises uden genindlæsning
+    visPaamindelser();
+  } catch (err) {
+    // catch fanger, at serveren slet ikke svarer
+    alert("Der opstod en fejl");
+  }
+}
+
+visPaamindelser();
