@@ -1,27 +1,28 @@
-import path from "node:path";
-import cors from "cors";
-import express from "express";
-import session from "express-session";
-import bcrypt from "bcryptjs";
+// --- Importer pakker ---
+import path from "node:path"; // byg filstier
+import cors from "cors"; // tillad requests fra en anden origin
+import express from "express"; // framework til serveren og routes
+import session from "express-session"; // login-sessioner
+import connectPgSimple from "connect-pg-simple"; // gem sessioner i databasen
+import bcrypt from "bcryptjs"; // tjek hashede passwords
+
+// --- Importer repository-funktioner ---
 import { findBruger } from "./brugere.js";
 import { hentPatienter, hentPatient, opretPatient } from "./patients.js";
 import { hentMedicin, opretMedicin } from "./medicin.js";
 import { hentRegistreringer, opretRegistrering } from "./registrering.js";
-import connectPgSimple from "connect-pg-simple"; // ny
 
-const PgSession = connectPgSimple(session); // ny
-
-// --- Opret en Express-app ---
+// --- Opsæt EXPRESS (Fælles) ---
 const app = express();
 app.use(cors());
 app.use(express.json());
 app.set("trust proxy", 1);
 
-// --- SESSION ---
-
+// --- Opsæt SESSION (Fælles) ---
+const PgSession = connectPgSimple(session);
 app.use(
   session({
-    store: new PgSession({ conString: process.env.DATABASE_URL }), // ny
+    store: new PgSession({ conString: process.env.DATABASE_URL }),
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
@@ -34,14 +35,19 @@ app.use(
   }),
 );
 
+// --- Hjemmesidens filer ---
+
+// Gør filer i public tilgængelige uden for Vercel
 if (!process.env.VERCEL) {
   app.use(express.static("public"));
 }
 
+// Vis forsiden ved GET /
 app.get("/", (req, res) => {
   res.sendFile(path.join(import.meta.dirname, "public", "index.html"));
 });
 
+// ********* API ROUTES *********
 
 // --- SAFIYA START ---
 
@@ -111,9 +117,6 @@ app.post("/api/logout", (req, res) => {
   });
 });
 
-
-// --- KRÆV LOGIN ---
-
 // --- KRÆV LOGIN ---
 function kraevLogin(req, res, next) {
   // Afvis brugeren, hvis personen ikke er logget ind
@@ -125,6 +128,10 @@ function kraevLogin(req, res, next) {
   next();
 }
 
+// --- SAFIYA SLUT ---
+
+// --- FAITH START ---
+
 // --- GET: Hent alle patienter fra databasen
 app.get("/api/patients", kraevLogin, async (req, res) => {
   try {
@@ -135,10 +142,6 @@ app.get("/api/patients", kraevLogin, async (req, res) => {
     res.status(500).json({ error: "serverfejl" });
   }
 });
-
-// --- SAFIYA SLUT ---
-
-// --- FAITH ---
 
 // --- POST: Opret en ny patient i databasen
 app.post("/api/patients", kraevLogin, async (req, res) => {
@@ -194,9 +197,7 @@ app.post("/api/medicin", kraevLogin, async (req, res) => {
 
 // --- FAITH SLUT ---
 
-
-
-// --- SAMIRA 
+// --- SAMIRA START ---
 
 // --- GET: Hent alle registreringer fra databasen
 app.get("/api/registrering", kraevLogin, async (req, res) => {
@@ -232,10 +233,9 @@ app.post("/api/registrering", kraevLogin, async (req, res) => {
   }
 });
 
-// --- SAMIRA SLUT 
+// --- SAMIRA SLUT ---
 
-
-// --- Hvis ingen route passer, send 404
+// --- 404-svar, hvis ingen route passer
 app.use((req, res) => {
   res.status(404).json({ error: "not found" });
 });
