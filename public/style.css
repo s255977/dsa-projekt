@@ -453,7 +453,6 @@ th {
   padding: 24px 20px 48px;
 }
 
-
 .paamindelser h1 {
   margin: 4px 0 6px;
   color: var(--navy);
@@ -475,14 +474,15 @@ th {
 }
 
 /* Boksen omkring hver medicin */
-
 .paamindelser .reminder {
   position: relative;
-  margin: 0 0 22px;
-  padding: 0;
-  background: none;
+  margin: 0 0 10px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
   border-radius: 12px;
 }
+
 .paamindelser .reminder p {
   margin: 0;
 }
@@ -497,14 +497,11 @@ th {
   border-color: var(--red);
 }
 
-
-
-
-/* Prikken på linjen */
+/* Prikken ved siden af boksen */
 .paamindelser .dot {
   position: absolute;
-  left: -36px;
-  top: 2px;
+  left: -37px;
+  top: 12px;
   width: 22px;
   height: 22px;
   box-sizing: border-box;
@@ -535,7 +532,7 @@ th {
   display: none;
 }
 
-/* ---------- Den næste dosis:---------- */
+/* ---------- Den næste dosis ---------- */
 .paamindelser .reminder.current {
   background: var(--blue-light);
   padding: 16px 18px;
@@ -583,7 +580,7 @@ th {
   border: 1px solid transparent;
 }
 
-/*---checkmarks og status---*/
+/* ---------- Flueben og status ---------- */
 .checkmark {
   display: flex;
   align-items: center;
@@ -600,9 +597,6 @@ th {
 
   margin: 8px 0 4px;
 }
-
-
-
 
 
 
