@@ -15,6 +15,13 @@ const intervalTekst = {
 // Hent medicin og vis den i tabellen (GET - standard for fetch)
 async function hentMedicin() {
   const res = await fetch("/api/medicin");
+
+  // Status 401 = ikke logget ind --> login-side
+  if (res.status === 401) {
+    location.href = "index.html";
+    return;
+  }
+
   if (!res.ok) return; // Stop, hvis serveren svarer med fejl
   const medicin = await res.json(); // JSON --> JS-array med objekter
 
@@ -59,6 +66,12 @@ medicinForm.addEventListener("submit", async (event) => {
         interval_dage: Number(document.getElementById("interval").value),
       }),
     });
+
+    // Status 401 = ikke logget ind --> login-side
+    if (res.status === 401) {
+      location.href = "index.html";
+      return;
+    }
 
     // Hvis serveren svarer med fejl, vis fejlbesked
     if (!res.ok) {
