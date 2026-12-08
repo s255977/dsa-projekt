@@ -8,7 +8,7 @@ function toggleMenu() {
 
 btn.addEventListener("click", toggleMenu);
 
-/* --------- LOG UD KNAP I REMINDER --------- DETTE ER DEN KORREKTE IMPLEMENTATION (Safiya)*/
+/* --------- Log ud knap - Safiya */
 const logoutButton = document.getElementById("logoutButton");
 
 logoutButton.addEventListener("click", async function () {
