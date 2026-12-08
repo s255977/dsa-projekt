@@ -593,6 +593,19 @@ th {
   background-color: white;
 }
 
+/* Grøn når medicinen er taget */
+.paamindelser .timeline li.done {
+  background-color: var(--green-bg);
+  border-color: var(--green);
+}
+
+/* Rød når medicinen ikke er taget */
+.paamindelser .timeline li.skipped {
+  background-color: var(--red-bg);
+  border-color: var(--red);
+}
+
+
 /* Tekst inde i boksen uden ekstra luft */
 .paamindelser .timeline li p,
 .paamindelser .reminder h2 {
