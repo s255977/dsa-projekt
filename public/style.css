@@ -436,23 +436,6 @@ th {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
-/* ----- samira's del ----- */
-.paamindelser {
-  --blue: #0b0f14; /* samme blå som knapperne i navigationen */
-  --blue-light: #d8e9f8; /* samme lyseblå som de gamle kort */
-  --navy: #0f2236;
-  --line: #c9d9e8;
-  --muted: #5b6b7b;
-  --green: #2e6b3a;
-  --green-bg: #eef7ee;
-  --red: #a52a2a;
-  --red-bg: #fdf2f2;
-
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 24px 20px 48px;
-}
-
 .paamindelser h1 {
   margin: 4px 0 6px;
   color: var(--navy);
@@ -474,15 +457,14 @@ th {
 }
 
 /* Boksen omkring hver medicin */
+
 .paamindelser .reminder {
   position: relative;
-  margin: 0 0 10px;
-  padding: 10px;
-  background: #fff;
-  border: 1px solid var(--line);
+  margin: 0 0 22px;
+  padding: 0;
+  background: none;
   border-radius: 12px;
 }
-
 .paamindelser .reminder p {
   margin: 0;
 }
@@ -497,11 +479,14 @@ th {
   border-color: var(--red);
 }
 
-/* Prikken ved siden af boksen */
+
+
+
+/* Prikken på linjen */
 .paamindelser .dot {
   position: absolute;
-  left: -37px;
-  top: 12px;
+  left: -36px;
+  top: 2px;
   width: 22px;
   height: 22px;
   box-sizing: border-box;
@@ -532,7 +517,7 @@ th {
   display: none;
 }
 
-/* ---------- Den næste dosis ---------- */
+/* ---------- Den næste dosis:---------- */
 .paamindelser .reminder.current {
   background: var(--blue-light);
   padding: 16px 18px;
@@ -580,7 +565,8 @@ th {
   border: 1px solid transparent;
 }
 
-/* ---------- Flueben og status ---------- */
+/*---checkmarks og status---*/
+
 .checkmark {
   display: flex;
   align-items: center;
@@ -595,8 +581,23 @@ th {
   border-radius: 50%;
   font-size: 22px;
 
-  margin: 8px 0 4px;
+  margin: 0;
 }
+
+.checkmark[hidden] {
+  display: none;
+}
+.status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+
+
+
+
 
 
 
