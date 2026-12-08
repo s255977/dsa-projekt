@@ -4,7 +4,7 @@ import { Pool } from "pg";
 // Opret puljen med databasen med forbindelsesstreng
 const pool = new Pool({ connectionString: process.env.DATABASE_URL });
 
-// Hvis der opstår en fejl i puljen
+// Log fejlen, hvis en forbindelse i puljen lukker uventet
 pool.on("error", (err) => {
   console.error("Databasen lukkede forbindelsen:", err.message);
 });
