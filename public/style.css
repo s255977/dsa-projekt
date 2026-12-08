@@ -15,8 +15,8 @@
 
 body {
   margin: 0;
+  font-size: 1rem;
   font-family: "Montserrat", sans-serif;
-  font-weight: 400;
   color: var(--text-blue);
 }
 
@@ -32,14 +32,16 @@ h1 {
 }
 
 h2 {
+  font-size: 1.5rem;
   font-weight: 600;
 }
 
 /* ----- Navigationsmenu (Faith) -----   */
 nav {
   display: flex;
-  justify-content: space-between;
+  justify-content: space-between; /* logo til venstre, burgermenu til højre */
   align-items: center;
+  position: relative;
   background-color: var(--dark-blue);
   padding: 15px 35px;
   gap: 35px;
@@ -50,8 +52,8 @@ nav .logo {
   align-items: center;
   gap: 12px;
   color: var(--white);
-  font-size: 20px;
-  font-weight: bold;
+  font-size: 1.25rem;
+  font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
 }
@@ -61,19 +63,12 @@ nav .logo img {
   height: 32px;
 }
 
-.nav-pages {
-  display: none;
-  align-items: center;
-  gap: 12px;
-}
-
 .nav-pages a {
   color: var(--white);
   text-decoration: none;
   padding: 12px 20px;
   border-radius: 6px;
   border: 1px solid transparent;
-  font-size: 16px;
 }
 
 .nav-pages a:hover,
@@ -82,7 +77,7 @@ nav .logo img {
 }
 
 .nav-pages a.active {
-  border-color: #ffffff;
+  border-color: var(--white);
 }
 
 /* ----- Log ud knap (Safiya)----- */
@@ -102,10 +97,12 @@ nav .logo img {
   font-style: italic;
 }
 
-/* ------- Burgermenu (Faith) ------- */
+/* ------- Mobil: Burgermenu (Faith) ------- */
+.nav-pages {
+  display: none;
+}
+
 .toggle-btn {
-  display: block;
-  width: auto;
   background: none;
   border: none;
   padding: 5px;
@@ -117,63 +114,62 @@ nav .logo img {
   height: 30px;
 }
 
+/* Klassen "shown" sættes af script.js, når burgerknappen trykkes */
 .nav-pages.shown {
+  background-color: var(--dark-blue);
+
+  /* Menupunkter står under hinanden, centreret */
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  /* Lige under navbjælken */
   position: absolute;
-  top: 80px;
+  top: 100%;
   left: 0;
+  z-index: 1000; /* Samira: Oven på sidens indhold */
+
+  /* Fuld bredde og resten af skærmen under navbjælken*/
   width: 100%;
-  min-height: calc(
-    100vh - 80px
-  ); /* Fylder resten af skærmen under navigationsbjælke */
-  background-color: var(--dark-blue);
+  min-height: calc(100vh - 100%);
   padding: 40px;
   box-sizing: border-box;
-
-  z-index: 1000; 
 }
 
 .nav-pages.shown a {
-  font-size: 24px;
-  color: var(--white);
-  background: none;
+  font-size: 1.5rem; /* større links i burgermenu */
 }
 
-/* Større skærme */
+/* Desktop: Større skærme */
 @media (min-width: 800px) {
-  nav {
-    justify-content: flex-start;
-  }
-
-  nav .logo {
-    padding-right: 35px;
-  }
-
+  /* Burgermenu skjult */
   .toggle-btn {
     display: none;
   }
 
+  /* Menupunkterne står direkte i navbjælken (div'ens boks ignoreres) */
   .nav-pages,
   .nav-pages.shown {
     display: contents;
   }
 
+  nav .logo {
+    margin-right: 35px;
+  }
+
+  .nav-pages.shown a {
+    font-size: 1rem; /* mindre links i desktop */
+  }
+
+  /* Rækkefølge */
   .nav-pages a {
     order: 2;
   }
 
-  .nav-pages.shown a {
-    font-size: 16px;
-  }
-
-  .nav-pages.shown a.active {
-    background-color: var(--blue);
-  }
-
   #brugernavn-visning {
     order: 3;
-    margin-left: auto;
+    margin-left: auto; /* skub navn og logud til højre */
   }
 
   #logoutButton {
@@ -182,15 +178,25 @@ nav .logo img {
 }
 
 /* ----- Medicinoversigt - Faith ----- */
-/* Form */
-.medicin-form label {
-  font-weight: 600;
+@media (min-width: 800px) {
+  .medicin-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* formularen fylder 1 del, tabellen 2 dele */
+    gap: 48px;
+    align-items: start; /* kolonnerne starter øverst */
+  }
 }
+
+/* Formular */
 .medicin-form {
   display: flex;
   flex-direction: column;
   gap: 8px;
   margin-bottom: 40px;
+}
+
+.medicin-form label {
+  font-weight: 600;
 }
 
 .medicin-form input,
@@ -221,19 +227,13 @@ nav .logo img {
   background-color: var(--blue);
 }
 
-@media (min-width: 800px) {
-  .medicin-layout {
-    display: grid;
-    grid-template-columns: 1fr 2fr; /* fylder hhv. 1, 2, forhold*/
-    gap: 48px;
-    align-items: start; /* kolonnerne starter øverst */
-  }
-}
-
-/* Tabeller */
+/* Tabel */
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-spacing: 0;
+  border: 1px solid var(--gray);
+  border-radius: 8px;
+  overflow: hidden; /* skærer hjørnerne af, så th-baggrunden også bliver rund */
   background-color: var(--white);
 }
 
@@ -241,11 +241,16 @@ th,
 td {
   padding: 14px 20px;
   text-align: left;
-  border-bottom: 1px solid #d5dce1;
+  border-bottom: 1px solid var(--gray);
 }
 
 th {
   background-color: #f1f4f6;
+}
+
+/* Scroll hvis skærmen er for smal */
+.tabel-scroll {
+  overflow-x: auto;
 }
 
 /* ----- KALENDER - Mathilde ----- */
@@ -284,7 +289,7 @@ th {
   gap: 10px;
 }
 
- /* pilene og i-dag knap - fælles egenskaber*/
+/* pilene og i-dag knap - fælles egenskaber*/
 .kalender .pil,
 .kalender .kalenderpil .i-dag {
   border: none;
@@ -334,7 +339,7 @@ th {
 }
 
 /* Enkelte datoer og tomme felter - fælles egenskaber*/
-#datoer .dato, 
+#datoer .dato,
 #datoer .tom-dag {
   min-height: 130px;
   box-sizing: border-box;
@@ -598,7 +603,6 @@ th {
   gap: 10px;
 }
 
-
 /* Bokserne omkring medicinen */
 
 .paamindelser .timeline li {
@@ -618,13 +622,6 @@ th {
   background-color: var(--red-bg);
   border-color: var(--red);
 }
-
-
-
-
-
-
-
 
 /* ----- Login side (Safiya) ----- */
 
