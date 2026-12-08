@@ -42,6 +42,9 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(import.meta.dirname, "public", "index.html"));
 });
 
+
+// --- SAFIYA START ---
+
 // --- LOGIN ---
 app.post("/api/login", async (req, res) => {
   const { brugernavn, password } = req.body ?? {};
@@ -108,6 +111,9 @@ app.post("/api/logout", (req, res) => {
   });
 });
 
+
+// --- KRÆV LOGIN ---
+
 // --- KRÆV LOGIN ---
 function kraevLogin(req, res, next) {
   // Afvis brugeren, hvis personen ikke er logget ind
@@ -129,6 +135,10 @@ app.get("/api/patients", kraevLogin, async (req, res) => {
     res.status(500).json({ error: "serverfejl" });
   }
 });
+
+// --- SAFIYA SLUT ---
+
+// --- FAITH ---
 
 // --- POST: Opret en ny patient i databasen
 app.post("/api/patients", kraevLogin, async (req, res) => {
@@ -182,6 +192,12 @@ app.post("/api/medicin", kraevLogin, async (req, res) => {
   }
 });
 
+// --- FAITH SLUT ---
+
+
+
+// --- SAMIRA 
+
 // --- GET: Hent alle registreringer fra databasen
 app.get("/api/registrering", kraevLogin, async (req, res) => {
   try {
@@ -215,6 +231,9 @@ app.post("/api/registrering", kraevLogin, async (req, res) => {
     res.status(500).json({ error: "serverfejl" });
   }
 });
+
+// --- SAMIRA SLUT 
+
 
 // --- Hvis ingen route passer, send 404
 app.use((req, res) => {
