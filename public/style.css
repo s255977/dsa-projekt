@@ -584,28 +584,27 @@ th {
 }
 
 
-/* Bokserne omkring medicinen */
-
+/* Boksen omkring hver medicin */
 .paamindelser .timeline li {
   border: 1px solid #c9d9e8;
-  border-radius: 12px;
-  padding: 10px;
+  border-radius: 8px;
+  padding: 6px 10px;
   margin-bottom: 10px;
   background-color: white;
 }
 
-.paamindelser .timeline li.done {
-  background-color: var(--green-bg);
-  border-color: var(--green);
+/* Tekst inde i boksen uden ekstra luft */
+.paamindelser .timeline li p,
+.paamindelser .reminder h2 {
+  margin: 0;
 }
 
-.paamindelser .timeline li.skipped {
-  background-color: var(--red-bg);
-  border-color: var(--red);
+/* Mindre flueben */
+.checkmark {
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
 }
-
-
-
 
 
 
