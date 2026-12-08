@@ -178,6 +178,10 @@ nav .logo img {
 }
 
 /* ----- Medicinoversigt - Faith ----- */
+.medicin-layout {
+  margin-top: 1.5rem;
+}
+
 @media (min-width: 800px) {
   .medicin-layout {
     display: grid;
@@ -248,6 +252,7 @@ td {
 }
 
 th {
+  font-weight: 600;
   background-color: #f1f4f6;
 }
 
