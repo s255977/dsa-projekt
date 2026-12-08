@@ -1,147 +1,69 @@
-const reminders = document.querySelectorAll(".paamindelser .reminder");
-const progressEl = document.getElementById("progress");
-const dateEl = document.getElementById("today-date");
-
-if (dateEl) {
-  const dateText = new Date().toLocaleDateString("da-DK", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
-  dateEl.textContent = dateText.charAt(0).toUpperCase() + dateText.slice(1);
-}
-
-// ------ Database - Påmindelser ------
 const timeline = document.querySelector(".paamindelser .timeline");
+const progressEl = document.getElementById("progress");
 
-// Hent medicin fra databasen
 async function hentMedicin() {
-  const res = await fetch("/api/medicin");
-  const medicin = await res.json();
+  const [medicin, registreringer] = await Promise.all([
+    fetch("/api/medicin").then((r) => r.json()),
+    fetch("/api/registrering").then((r) => r.json()),
+  ]);
+
+  const status = new Map(registreringer.map((r) => [r.medicin_id, r.taget]));
+  const antalTaget = medicin.filter((m) => status.get(m.id) === true).length;
+  const naeste = medicin.find((m) => !status.has(m.id));
+
   timeline.innerHTML = "";
-
   for (const m of medicin) {
-    const reminder = document.createElement("li");
-    reminder.className = "reminder";
-    reminder.dataset.medicinId = m.id;
+    const registreret = status.has(m.id);
+    const taget = status.get(m.id);
 
-    reminder.innerHTML = `
+    const li = document.createElement("li");
+    li.className = "reminder";
+    if (registreret) li.classList.add(taget ? "done" : "skipped");
+    if (m === naeste) li.classList.add("current");
+
+    li.innerHTML = `
       <span class="dot"></span>
       <div class="reminder-content">
         <p class="tidspunkt">${String(m.tidspunkt).slice(0, 5)}</p>
         <h3>${m.navn}</h3>
         <p>${m.dosis}</p>
-        <span class="checkmark" hidden>✓</span>
-        <div class="actions">
-          <button class="taken-button">Taget</button>
-          <button class="not-taken-button">Ikke taget</button>
-        </div>
+        ${
+          registreret
+            ? `${taget ? `<span class="checkmark">✓</span>` : ""}
+               <p class="status">${taget ? "Taget" : "Ikke taget"}</p>`
+            : `<div class="actions">
+                 <button class="taken-button" data-id="${m.id}" data-taget="true">Taget</button>
+                 <button class="not-taken-button" data-id="${m.id}" data-taget="false">Ikke taget</button>
+               </div>`
+        }
       </div>
     `;
-
-    timeline.appendChild(reminder);
-
-    reminder.querySelector(".taken-button").onclick = () =>
-      mark(reminder, true);
-    reminder.querySelector(".not-taken-button").onclick = () =>
-      mark(reminder, false);
+    timeline.appendChild(li);
   }
 
-  await hentRegistreringer();
+  progressEl.textContent = naeste
+    ? `${antalTaget} af ${medicin.length} taget`
+    : `Alle doser er håndteret (${antalTaget} af ${medicin.length} taget)`;
 }
 
-// Hent tidligere registreringer
-async function hentRegistreringer() {
-  const res = await fetch("/api/registrering");
-  const registreringer = await res.json();
-
-  for (const r of registreringer) {
-    const reminder = document.querySelector(
-      `.reminder[data-medicin-id="${r.medicin_id}"]`,
-    );
-
-    if (reminder) {
-      visStatus(reminder, r.taget);
-    }
-  }
-
-  refresh();
-}
-
-// Gem registrering i databasen
-async function mark(reminder, taken) {
-  const medicin_id = Number(reminder.dataset.medicinId);
+timeline.addEventListener("click", async (event) => {
+  const knap = event.target.closest("button[data-id]");
+  if (!knap) return;
 
   try {
     const res = await fetch("/api/registrering", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        medicin_id: medicin_id,
-        taget: taken,
+        medicin_id: Number(knap.dataset.id),
+        taget: knap.dataset.taget === "true",
       }),
     });
-
-    if (!res.ok) {
-      alert("Registreringen kunne ikke gemmes");
-      return;
-    }
-
-    visStatus(reminder, taken);
-    refresh();
+    if (!res.ok) throw new Error();
+    hentMedicin();
   } catch (err) {
-    alert("Der opstod en fejl");
+    alert("Registreringen kunne ikke gemmes");
   }
-}
+});
 
-// Vis status på påmindelsen
-function visStatus(reminder, taken) {
-  reminder.classList.remove("done", "skipped");
-  reminder.classList.add(taken ? "done" : "skipped");
-
-  reminder.querySelector(".checkmark").hidden = !taken;
-
-  const actions = reminder.querySelector(".actions");
-
-  if (actions) {
-    const status = document.createElement("p");
-    status.className = "status";
-    status.textContent = taken ? "Taget" : "Ikke taget";
-    actions.replaceWith(status);
-  }
-
-  const status = reminder.querySelector(".status");
-  if (status) {
-    status.textContent = taken ? "Taget" : "Ikke taget";
-  }
-}
-
-// Opdater antal doser
-function refresh() {
-  const reminders = document.querySelectorAll(".paamindelser .reminder");
-
-  let taken = 0;
-  let pending = 0;
-
-  for (const r of reminders) {
-    r.classList.remove("current");
-
-    if (r.classList.contains("done")) {
-      taken++;
-    }
-
-    if (!r.classList.contains("done") && !r.classList.contains("skipped")) {
-      pending++;
-      if (pending === 1) r.classList.add("current");
-    }
-  }
-
-  if (progressEl) {
-    progressEl.textContent = pending
-      ? `${taken} af ${reminders.length} taget`
-      : `Alle doser er håndteret (${taken} af ${reminders.length} taget)`;
-  }
-}
-
-// Start når siden åbnes
 hentMedicin();
