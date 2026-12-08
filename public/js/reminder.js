@@ -107,4 +107,6 @@ async function gemRegistrering(medicinId, taget) {
   }
 }
 
+
+// Start når siden åbnes
 visPaamindelser();
