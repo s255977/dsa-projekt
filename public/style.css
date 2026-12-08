@@ -453,11 +453,6 @@ th {
   padding: 24px 20px 48px;
 }
 
-.paamindelser .today {
-  margin: 0;
-  font-size: 14px;
-  color: var(--muted);
-}
 
 .paamindelser h1 {
   margin: 4px 0 6px;
